@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-COM Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f0f0f,#1a1a1a,#000);
+  color:#fff;
+}
+
+.login-container{
+  background:rgba(255,255,255,0.05);
+  padding:50px;
+  width:380px;
+  border-radius:30px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 60px rgba(212,175,55,.15);
+  text-align:center;
+}
+
+.login-container h1{
+  font-family:'Playfair Display',serif;
+  color:#d4af37;
+  margin-bottom:30px;
+}
+
+.input-group{
+  text-align:left;
+  margin-bottom:20px;
+}
+
+.input-group label{
+  font-size:14px;
+  opacity:.8;
+}
+
+.input-group input{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:none;
+  border-radius:12px;
+  background:#111;
+  color:#fff;
+  outline:none;
+}
+
+.input-group input:focus{
+  box-shadow:0 0 15px rgba(212,175,55,.4);
+}
+
+.login-btn{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#d4af37,#f1e5ac);
+  font-weight:600;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.login-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 30px rgba(212,175,55,.5);
+}
+
+.extra-links{
+  margin-top:20px;
+  font-size:13px;
+}
+
+.extra-links a{
+  color:#d4af37;
+  text-decoration:none;
+}
+
+.extra-links a:hover{
+  text-decoration:underline;
+}
+
+@media(max-width:480px){
+  .login-container{width:90%;padding:35px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <h1>Member Login</h1>
+
+  <form>
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" placeholder="Enter your password" required>
+    </div>
+
+    <button type="submit" class="login-btn">Login</button>
+  </form>
+
+  <div class="extra-links">
+    <p>Don't have an account? <a href="#">Sign Up</a></p>
+    <p><a href="#">Forgot Password?</a></p>
+  </div>
+</div>
+
+</body>
+</html>

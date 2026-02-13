@@ -1,0 +1,103 @@
+/* ===== GLOBAL ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* ===== FULL SCREEN SECTIONS ===== */
+section{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ===== CINEMATIC TEXT ===== */
+.title{
+  font-size:70px;
+  font-weight:700;
+  background:linear-gradient(90deg,#d4af37,#f5e6b3,#d4af37);
+  background-size:200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 5s linear infinite;
+}
+
+@keyframes shine{
+  0%{background-position:0%}
+  100%{background-position:200%}
+}
+
+/* ===== FLOAT ANIMATION ===== */
+.float{
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+
+/* ===== VIDEO STYLE OVERLAY ===== */
+section::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(212,175,55,.07),transparent 70%);
+  animation:rotateBg 20s linear infinite;
+}
+
+@keyframes rotateBg{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  margin-top:30px;
+  padding:15px 40px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#d4af37,#f5e6b3);
+  font-weight:600;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px rgba(212,175,55,.6);
+}
+
+/* ===== SCROLL REVEAL ===== */
+.fade{
+  opacity:0;
+  transform:translateY(60px);
+  transition:1.2s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== BACKGROUND STAGES ===== */
+.stage1{background:linear-gradient(135deg,#000,#111)}
+.stage2{background:linear-gradient(135deg,#111,#000)}
+.stage3{background:linear-gradient(135deg,#000,#1a1a1a)}
+.stage4{background:linear-gradient(135deg,#0f2027,#000)}
+.stage5{background:linear-gradient(135deg,#141e30,#000)}

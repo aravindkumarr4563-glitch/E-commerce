@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-COM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+section{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  padding:40px;
+}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+}
+
+.btn{
+  margin-top:25px;
+  padding:15px 40px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#d4af37,#f5e6b3);
+  font-weight:600;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px rgba(212,175,55,.6);
+}
+
+/* ===== Stage Backgrounds ===== */
+.stage1{background:linear-gradient(135deg,#000,#111,#1a1a1a)}
+.stage2{background:linear-gradient(135deg,#1a1a1a,#111,#000)}
+.stage3{background:linear-gradient(135deg,#000,#0f2027,#000)}
+.stage4{background:linear-gradient(135deg,#141e30,#243b55,#000)}
+.stage5{background:linear-gradient(135deg,#000,#2c3e50,#000)}
+
+/* ===== Floating Animation ===== */
+.float{
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0px)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0px)}
+}
+
+/* ===== Fade Scroll Effect ===== */
+.fade{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1.2s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== Moving Gradient Overlay ===== */
+section::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(212,175,55,.08),transparent 60%);
+  animation:moveBg 10s linear infinite;
+}
+
+@keyframes moveBg{
+  0%{transform:translate(-25%,-25%) rotate(0deg)}
+  100%{transform:translate(-25%,-25%) rotate(360deg)}
+}
+
+.content{
+  position:relative;
+  z-index:2;
+}
+
+</style>
+</head>
+<body>
+
+<!-- STAGE 1 -->
+<section class="stage1 fade">
+  <div class="content">
+    <h1 class="float" style="font-size:70px;color:#d4af37;">E-COM</h1>
+    <p>Experience Elite E-commerce</p>
+    <button class="btn">Explore</button>
+  </div>
+</section>
+
+<!-- STAGE 2 -->
+<section class="stage2 fade">
+  <div class="content">
+    <h2 style="font-size:50px;color:#d4af37;">Premium Products</h2>
+    <p>Handpicked collections for exclusive customers</p>
+  </div>
+</section>
+
+<!-- STAGE 3 -->
+<section class="stage3 fade">
+  <div class="content">
+    <h2 style="font-size:50px;color:#d4af37;">Smooth Experience</h2>
+    <p>Ultra smooth animations & luxury transitions</p>
+  </div>
+</section>
+
+<!-- STAGE 4 -->
+<section class="stage4 fade">
+  <div class="content">
+    <h2 style="font-size:50px;color:#d4af37;">Secure Payments</h2>
+    <p>Encrypted & trusted checkout system</p>
+  </div>
+</section>
+
+<!-- STAGE 5 -->
+<section class="stage5 fade">
+  <div class="content">
+    <h2 style="font-size:50px;color:#d4af37;">Join The Elite</h2>
+    <p>Become part of our premium members club</p>
+    <button class="btn">Get Started</button>
+  </div>
+</section>
+
+<script>
+const faders=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.3});
+faders.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
